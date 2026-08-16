@@ -194,7 +194,10 @@ func (s *Service) StartInspection(taskID, operatorID string) error {
 	if err != nil {
 		return err
 	}
-	cabin, _ := s.store.GetCabin(task.CabinID)
+	cabin, ok := s.store.GetCabin(task.CabinID)
+	if !ok {
+		return fmt.Errorf("cabin %s: %w", task.CabinID, store.ErrNotFound)
+	}
 	if cabin.IsFrozen() {
 		return domain.ErrCabinFrozen
 	}
