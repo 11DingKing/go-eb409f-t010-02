@@ -12,6 +12,7 @@ import (
 	"github.com/ejina/esd/internal/app"
 	"github.com/ejina/esd/internal/domain"
 	"github.com/ejina/esd/internal/notify"
+	"github.com/ejina/esd/internal/store"
 )
 
 // Handler wires HTTP endpoints to the application Service.
@@ -117,7 +118,8 @@ func statusForError(err error) int {
 		return http.StatusConflict
 	case errors.Is(err, domain.ErrInspectionNotFound),
 		errors.Is(err, domain.ErrAnomalyNotFound),
-		errors.Is(err, domain.ErrRepairNotFound):
+		errors.Is(err, domain.ErrRepairNotFound),
+		errors.Is(err, store.ErrNotFound):
 		return http.StatusNotFound
 	case errors.Is(err, domain.ErrInspectionNotAssigned),
 		errors.Is(err, domain.ErrInspectionAlreadyFilled),
